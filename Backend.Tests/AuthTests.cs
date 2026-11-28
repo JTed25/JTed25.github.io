@@ -16,6 +16,56 @@ public class AuthTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
+    public async Task Register_ReturnSuccess()
+    {
+        //Arrange
+
+        //Act
+        var response = await _client.PostAsJsonAsync("/api/auth/register", new
+        {
+            Email = $"{Guid.NewGuid()}@test.nl",
+            Wachtwoord = "Test123!"
+        });
+
+        //Assert
+        Assert.True(response.IsSuccessStatusCode);
+    }
+
+    [Fact]
+    public async Task Register_WithExistingEmail_ReturnsBadRequest()
+    {
+        var email = $"{Guid.NewGuid()}@test.nl";
+        var registration = new
+        {
+            Email = email,
+            Wachtwoord = "Test123!"
+        };
+
+        var firstResponse = await _client.PostAsJsonAsync("/api/auth/register", registration);
+        Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
+
+        var duplicateResponse = await _client.PostAsJsonAsync("/api/auth/register", registration);
+
+        Assert.Equal(HttpStatusCode.BadRequest, duplicateResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task Login_ReturnsSuccess()
+    {
+        //Arrange
+
+        //Act
+        var response = await _client.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = "test@test.nl",
+            Wachtwoord = "Test123!"
+        });
+
+        //Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Login_WithInvalidCredentials_Returns401()
     {
         // Arrange
