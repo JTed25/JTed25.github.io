@@ -1,17 +1,16 @@
 using System.Net;
 using System.Net.Http.Json;
 using Backend.DTOs;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace Backend.Tests;
 
-public class ProjectAdminTests : IClassFixture<WebApplicationFactory<Program>>
+public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly TestWebApplicationFactory _factory;
 
-    public ProjectAdminTests(WebApplicationFactory<Program> factory)
+    public ProjectAdminTests(TestWebApplicationFactory factory)
     {
         _factory = factory;
         _client = factory.CreateClient();

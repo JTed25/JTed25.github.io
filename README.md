@@ -146,6 +146,8 @@ Het maakt gebruik van:
 -WebapplicationFactory
 -HttpClient
 
+De tests gebruiken `TestWebApplicationFactory` en de aparte database `PortfolioDb_Test`.
+
 Geteste onderdelen:
 Backend.Tests/ProjectTests/:
 - Projecten ophalen retourneert 200 OK.

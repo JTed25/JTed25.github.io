@@ -1,14 +1,13 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace Backend.Tests;
 
-public class ProjectReadTests : IClassFixture<WebApplicationFactory<Program>>
+public class ProjectReadTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
 
-    public ProjectReadTests(WebApplicationFactory<Program> factory)
+    public ProjectReadTests(TestWebApplicationFactory factory)
     {
         _client = factory.CreateClient();
     }

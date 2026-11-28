@@ -1,15 +1,14 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace Backend.Tests;
 
-public class ProjectAuthorizationTests : IClassFixture<WebApplicationFactory<Program>>
+public class ProjectAuthorizationTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
 
-    public ProjectAuthorizationTests(WebApplicationFactory<Program> factory)
+    public ProjectAuthorizationTests(TestWebApplicationFactory factory)
     {
         _client = factory.CreateClient();
     }
