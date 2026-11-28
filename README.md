@@ -129,6 +129,7 @@ Als gast ingelogd: 403 Forbidden
 Als Editor/Admin ingelogd:
 200 Ok
 201 Created
+204 No Content
 
 Opnieuw inloggen na rolwijziging:
 Wanneer een gebruiker een nieuwe rol wil hebben, moet diegene opnieuw inloggen. Hierdoor wordt de nieuwe rol opgeslagen in een authenticatiecookie.
@@ -142,18 +143,25 @@ Alle tests zijn opgezet volgens het AAA-model (Arrange, Act, Assert).
 
 Geteste onderdelen:
 Projects:
--Projecten halen retourneert 200 Ok.
--Project met onbekend Id retourneert 404 Not Found.
--Project aanmaken zonder login retourneert 401 Unauthorized.
--Project wijzigen zonder login retourneert 401 Unauthorized.
--Project verwijderen met onbekend Id retourneert 404 Not Found.
+- Projecten ophalen retourneert 200 OK.
+- Bestaand project ophalen retourneert 200 OK.
+- Project met onbekend ID ophalen retourneert 404 Not Found.
+- Project aanmaken, wijzigen of verwijderen zonder login retourneert 401 Unauthorized.
+- Project aanmaken als Editor retourneert 201 Created.
+- Project wijzigen als Editor retourneert 200 OK.
+- Project verwijderen als Editor retourneert 204 No Content.
 
 Blogposts:
--Blogposts halen retourneert 200 Ok.
--Blogpost met onbekend Id retourneert 404 Not Found.
--Blogpost aanmaken zonder login retourneert 401 Unauthorized.
--Blogpost wijzigen zonder login retourneert 401 Unauthorized.
--Blogpost verwijderen met onbekend Id retourneert 404 Not Found.
+- Blogposts ophalen retourneert 200 OK.
+- Bestaande blogpost ophalen retourneert 200 OK.
+- Blogpost met onbekend ID ophalen retourneert 404 Not Found.
+- Blogpost aanmaken, wijzigen of verwijderen zonder login retourneert 401 Unauthorized.
+- Blogpost aanmaken als Editor retourneert 201 Created.
+- Blogpost wijzigen als Editor retourneert 200 OK.
+- Blogpost verwijderen als Editor retourneert 204 No Content.
 
 Authenticatie:
--Login met ongeldige gegevens retourneert 401 Unauthorized.
+- Registreren retourneert 200 OK.
+- Registreren met een al bestaand e-mailadres retourneert 400 Bad Request.
+- Inloggen met geldige gegevens retourneert 200 OK.
+- Inloggen met ongeldige gegevens retourneert 401 Unauthorized.
