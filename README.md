@@ -138,11 +138,16 @@ Beveiliging:
 Er worden geen wachtwoorden, API-sleutels of andere geheime gegevens opgeslagen in de repository.
 
 xUnit testproject:
-Voor de API heb ik een apart xUnit-testproject aangemaakt.
+Voor de API heb ik een apart xUnit-testproject aangemaakt met de naam Backend.Tests.
 Alle tests zijn opgezet volgens het AAA-model (Arrange, Act, Assert).
 
+Het maakt gebruik van:
+-xUnit
+-WebapplicationFactory
+-HttpClient
+
 Geteste onderdelen:
-Projects:
+Backend.Tests/ProjectTests/:
 - Projecten ophalen retourneert 200 OK.
 - Bestaand project ophalen retourneert 200 OK.
 - Project met onbekend ID ophalen retourneert 404 Not Found.
@@ -150,8 +155,9 @@ Projects:
 - Project aanmaken als Editor retourneert 201 Created.
 - Project wijzigen als Editor retourneert 200 OK.
 - Project verwijderen als Editor retourneert 204 No Content.
+- Admin kan projecten aanmaken, wijzigen en verwijderen.
 
-Blogposts:
+Backend.Tests/BlogpostTests/:
 - Blogposts ophalen retourneert 200 OK.
 - Bestaande blogpost ophalen retourneert 200 OK.
 - Blogpost met onbekend ID ophalen retourneert 404 Not Found.
@@ -159,8 +165,9 @@ Blogposts:
 - Blogpost aanmaken als Editor retourneert 201 Created.
 - Blogpost wijzigen als Editor retourneert 200 OK.
 - Blogpost verwijderen als Editor retourneert 204 No Content.
+- Admin kan blogposts aanmaken, wijzigen en verwijderen.
 
-Authenticatie:
+AuthTests.cs:
 - Registreren retourneert 200 OK.
 - Registreren met een al bestaand e-mailadres retourneert 400 Bad Request.
 - Inloggen met geldige gegevens retourneert 200 OK.
