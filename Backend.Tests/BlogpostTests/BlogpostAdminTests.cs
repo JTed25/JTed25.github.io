@@ -17,7 +17,7 @@ public class BlogpostAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_CreateBlogpost_ReturnsCreated()
+    public async Task CreateBlogpost_AsAdmin_ReturnsCreated()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
@@ -31,7 +31,7 @@ public class BlogpostAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_UpdateBlogpost_ReturnsOk()
+    public async Task UpdateBlogpost_AsAdmin_ReturnsOk()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
@@ -56,7 +56,7 @@ public class BlogpostAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_DeleteBlogpost_ReturnsNoContent()
+    public async Task DeleteBlogpost_AsAdmin_ReturnsNoContent()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 

@@ -50,16 +50,22 @@ public class AuthTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task Login_ReturnsSuccess()
     {
-        //Arrange
+        var email = $"{Guid.NewGuid()}@test.nl";
+        const string password = "Test123!";
 
-        //Act
+        var registerResponse = await _client.PostAsJsonAsync("/api/auth/register", new
+        {
+            Email = email,
+            Wachtwoord = password
+        });
+        Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
+
         var response = await _client.PostAsJsonAsync("/api/auth/login", new
         {
-            Email = "test@test.nl",
-            Wachtwoord = "Test123!"
+            Email = email,
+            Wachtwoord = password
         });
 
-        //Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 

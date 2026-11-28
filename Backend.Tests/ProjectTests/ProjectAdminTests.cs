@@ -17,7 +17,7 @@ public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_CreateProject_ReturnsCreated()
+    public async Task CreateProject_AsAdmin_ReturnsCreated()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
@@ -33,7 +33,7 @@ public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_UpdateProject_ReturnsOk()
+    public async Task UpdateProject_AsAdmin_ReturnsOk()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
@@ -62,7 +62,7 @@ public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task Admin_DeleteProject_ReturnsNoContent()
+    public async Task DeleteProject_AsAdmin_ReturnsNoContent()
     {
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 

@@ -1,4 +1,7 @@
 using System.Net;
+using Backend.Data;
+using Backend.Entities;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Backend.Tests;
@@ -6,9 +9,11 @@ namespace Backend.Tests;
 public class ProjectReadTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
+    private readonly TestWebApplicationFactory _factory;
 
     public ProjectReadTests(TestWebApplicationFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -23,9 +28,25 @@ public class ProjectReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetProjectById_ReturnsOk()
     {
-        var response = await _client.GetAsync("/api/projects/3");
+        using var scope = _factory.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<PortfolioDbContext>();
+        var project = new Project
+        {
+            Titel = "Test project for read",
+            Beschrijving = "Project voor een lees-test",
+            Categorie = "Backend",
+            GitHubUrl = "https://github.com/test/project-read",
+            Datum = DateTime.UtcNow
+        };
+        dbContext.Projects.Add(project);
+        await dbContext.SaveChangesAsync();
+
+        var response = await _client.GetAsync($"/api/projects/{project.Id}");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        dbContext.Projects.Remove(project);
+        await dbContext.SaveChangesAsync();
     }
 
     [Fact]

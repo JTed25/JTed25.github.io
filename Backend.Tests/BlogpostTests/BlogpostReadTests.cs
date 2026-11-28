@@ -1,4 +1,7 @@
 using System.Net;
+using Backend.Data;
+using Backend.Entities;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Backend.Tests;
@@ -6,9 +9,11 @@ namespace Backend.Tests;
 public class BlogpostReadTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
+    private readonly TestWebApplicationFactory _factory;
 
     public BlogpostReadTests(TestWebApplicationFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -23,9 +28,23 @@ public class BlogpostReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetBlogpostById_ReturnsOk()
     {
-        var response = await _client.GetAsync("/api/blogposts/3");
+        using var scope = _factory.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<PortfolioDbContext>();
+        var blogpost = new Blogpost
+        {
+            Titel = "Test blogpost for read",
+            Inhoud = "Blogpost voor een lees-test",
+            Publicatiedatum = DateTime.UtcNow
+        };
+        dbContext.Blogposts.Add(blogpost);
+        await dbContext.SaveChangesAsync();
+
+        var response = await _client.GetAsync($"/api/blogposts/{blogpost.Id}");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        dbContext.Blogposts.Remove(blogpost);
+        await dbContext.SaveChangesAsync();
     }
 
     [Fact]
