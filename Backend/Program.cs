@@ -87,10 +87,8 @@ using (var scope = app.Services.CreateScope())
 }
 app.Run();
 
+//Het is nodig voor de tests. Het maakt deze klasse publiek en uitbreidbaar zodat het naar de tests verwezen kan worden.
 public partial class Program
 {
     
 }
-
-/*Solution: portfolioproject
-api, backend*/
