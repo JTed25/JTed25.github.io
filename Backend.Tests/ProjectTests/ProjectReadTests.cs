@@ -20,8 +20,12 @@ public class ProjectReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetProjects_ReturnsOk()
     {
+        //Arrange
+
+        //Act
         var response = await _client.GetAsync("/api/projects");
 
+        //Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
@@ -52,8 +56,12 @@ public class ProjectReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetProjectById_Returns404()
     {
+        //Arrange
+
+        //Act
         var response = await _client.GetAsync("/api/projects/9999");
 
+        //Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 }

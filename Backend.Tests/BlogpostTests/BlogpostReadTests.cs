@@ -20,8 +20,12 @@ public class BlogpostReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetBlogposts_ReturnsOk()
     {
+        //Arrange 
+
+        //Act
         var response = await _client.GetAsync("/api/blogposts");
 
+        //Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
@@ -50,8 +54,12 @@ public class BlogpostReadTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task GetBlogpostById_Returns404()
     {
+        //Arrange 
+
+        //Act
         var response = await _client.GetAsync("/api/blogposts/9999");
 
+        //Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 }

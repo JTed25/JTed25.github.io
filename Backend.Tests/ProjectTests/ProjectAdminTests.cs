@@ -19,8 +19,10 @@ public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task CreateProject_AsAdmin_ReturnsCreated()
     {
+        //Arrange
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
+        //Act
         var response = await _client.PostAsJsonAsync("/api/projects", new
         {
             Titel = $"Admin test project {Guid.NewGuid()}",
@@ -29,6 +31,7 @@ public class ProjectAdminTests : IClassFixture<TestWebApplicationFactory>
             GitHubUrl = "https://github.com/test/admin-project"
         });
 
+        //Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 

@@ -19,14 +19,17 @@ public class BlogpostAdminTests : IClassFixture<TestWebApplicationFactory>
     [Fact]
     public async Task CreateBlogpost_AsAdmin_ReturnsCreated()
     {
+        //Arrange
         await TestAuthHelper.LoginAsAdminAsync(_client, _factory.Services);
 
+        //Act
         var response = await _client.PostAsJsonAsync("/api/blogposts", new
         {
             Titel = $"Admin test blogpost {Guid.NewGuid()}",
             Inhoud = "Blogpost aangemaakt door een admin"
         });
 
+        //Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 

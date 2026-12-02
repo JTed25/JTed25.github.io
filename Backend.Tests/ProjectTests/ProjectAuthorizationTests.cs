@@ -16,6 +16,9 @@ public class ProjectAuthorizationTests : IClassFixture<TestWebApplicationFactory
     [Fact]
     public async Task CreateProject_WithoutLogin_Returns401()
     {
+        //Arrange
+
+        //Act
         var response = await _client.PostAsJsonAsync("/api/projects", new
         {
             Titel = "Test",
@@ -24,12 +27,16 @@ public class ProjectAuthorizationTests : IClassFixture<TestWebApplicationFactory
             GitHubUrl = "https://github.com/test"
         });
 
+        //Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
     public async Task UpdateProject_WithoutLogin_Returns401()
     {
+        //Arrange
+
+        //Act
         var response = await _client.PutAsJsonAsync("/api/projects/1", new
         {
             Titel = "Gewijzigd",
@@ -38,14 +45,19 @@ public class ProjectAuthorizationTests : IClassFixture<TestWebApplicationFactory
             GitHubUrl = "https://github.com/test"
         });
 
+        //Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
     public async Task DeleteProject_WithoutLogin_Returns401()
     {
+        //Arrange
+
+        //Act
         var response = await _client.DeleteAsync("/api/projects/1");
 
+        //Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }
