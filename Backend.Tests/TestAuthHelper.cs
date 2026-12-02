@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Backend.Tests;
-
+//Testhulpje om tests snel als ingelogde gebruiker met een bepaalde rol te laten uitvoeren.
 internal static class TestAuthHelper
 {
     public static async Task LoginAsEditorAsync(HttpClient client, IServiceProvider services)
