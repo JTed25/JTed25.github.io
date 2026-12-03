@@ -60,4 +60,35 @@ public class ProjectAuthorizationTests : IClassFixture<TestWebApplicationFactory
         //Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
+
+    [Fact]
+    public async Task CreateProject_AsGuest_Returns403()
+    {
+        var email = $"{Guid.NewGuid()}@test.nl";
+        const string password = "Test123!";
+
+        var registerResponse = await _client.PostAsJsonAsync("/api/auth/register", new
+        {
+            Email = email,
+            Wachtwoord = password
+        });
+        Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
+
+        var loginResponse = await _client.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = email,
+            Wachtwoord = password
+        });
+        Assert.Equal(HttpStatusCode.OK, loginResponse.StatusCode);
+
+        var response = await _client.PostAsJsonAsync("/api/projects", new
+        {
+            Titel = "Test",
+            Beschrijving = "Test",
+            Categorie = "Backend",
+            GitHubUrl = "https://github.com/test"
+        });
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 }
