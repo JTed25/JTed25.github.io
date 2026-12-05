@@ -37,33 +37,48 @@ export default function BlogpostsPage() {
     }, []);
 
     return (
-        <main>
-            <h1>Blogposts</h1>
-            {canEdit && <p><Link to="/blogposts/new">Nieuwe blogpost</Link></p>}
+        <main className="page">
+            <header className="page-heading">
+                <div>
+                    <p className="subtitle">Journal</p>
+                    <h1>Blogposts</h1>
+                </div>
+                {canEdit && (
+                    <Link className="button button-primary" to="/blogposts/new">Nieuwe blogpost</Link>
+                )}
+            </header>
             {loading && <p>Blogposts laden...</p>}
-            {error && <p role="alert">Blogposts laden mislukt: {error}</p>}
+            {error && <p className="error-message" role="alert">{error}</p>}
             {!loading && !error && blogposts.length === 0 && (
-                <p>Geen blogposts gevonden.</p>
+                <p>Er zijn nog geen blogposts.</p>
             )}
             {!loading && !error && blogposts.length > 0 && (
-                <ul>
+                <ul className="card-list">
                     {blogposts.map(blogpost => (
-                        <li key={blogpost.id}>
-                            <Link to={`/blogposts/${blogpost.id}`}>
-                                {blogpost.titel}
-                            </Link>
-                            {" — "}
-                            <time dateTime={blogpost.publicatiedatum}>
+                        <li className="card" key={blogpost.id}>
+                            <time className="tag" dateTime={blogpost.publicatiedatum}>
                                 {new Date(blogpost.publicatiedatum).toLocaleDateString("nl-NL")}
                             </time>
-                            {canEdit && <>{" | "}<Link to={`/blogposts/${blogpost.id}/edit`}>Wijzigen</Link></>}
-                            {canEdit && <>{" | "}<button
-                                type="button"
-                                onClick={() => handleDelete(blogpost)}
-                                disabled={deletingId === blogpost.id}
-                            >
-                                {deletingId === blogpost.id ? "Verwijderen..." : "Verwijderen"}
-                            </button></>}
+                            <h2><Link to={`/blogposts/${blogpost.id}`}>{blogpost.titel}</Link></h2>
+                            <p>
+                                {blogpost.inhoud.length > 150
+                                    ? `${blogpost.inhoud.slice(0, 150)}…`
+                                    : blogpost.inhoud}
+                            </p>
+                            <div className="card-actions">
+                                <Link to={`/blogposts/${blogpost.id}`}>Lezen</Link>
+                                {canEdit && <Link to={`/blogposts/${blogpost.id}/edit`}>Wijzigen</Link>}
+                                {canEdit && (
+                                    <button
+                                        className="button-danger"
+                                        type="button"
+                                        onClick={() => handleDelete(blogpost)}
+                                        disabled={deletingId === blogpost.id}
+                                    >
+                                        {deletingId === blogpost.id ? "Verwijderen..." : "Verwijderen"}
+                                    </button>
+                                )}
+                            </div>
                         </li>
                     ))}
                 </ul>

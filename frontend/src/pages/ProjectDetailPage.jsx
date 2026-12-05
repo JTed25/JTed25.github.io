@@ -73,36 +73,40 @@ export default function ProjectDetailPage() {
     }
 
     return (
-        <main>
-            <Link to="/projects">Terug naar projecten</Link>
-            {canEdit && <>{" | "}<Link to={`/projects/${project.id}/edit`}>Project wijzigen</Link></>}
-            {canEdit && <>{" | "}<button
-                type="button"
-                onClick={() => handleDelete(project)}
-                disabled={isDeleting}
-            >
-                {isDeleting ? "Verwijderen..." : "Project verwijderen"}
-            </button></>}
-            {deleteError && <p role="alert">{deleteError}</p>}
-            <h1>{project.titel}</h1>
-            <p>{project.beschrijving}</p>
-            <dl>
-                <dt>ID</dt>
-                <dd>{project.id}</dd>
-                <dt>Categorie</dt>
-                <dd>{project.categorie}</dd>
-                <dt>Datum</dt>
-                <dd>
-                    <time dateTime={project.datum}>
-                        {new Date(project.datum).toLocaleDateString("nl-NL")}
-                    </time>
-                </dd>
-            </dl>
-            {project.gitHubUrl && (
-                <a href={project.gitHubUrl} target="_blank" rel="noreferrer">
-                    Bekijk op GitHub
-                </a>
-            )}
+        <main className="page">
+            <Link className="back-link" to="/projects">← Terug naar projecten</Link>
+            <article className="detail-card">
+                <span className="tag">{project.categorie}</span>
+                <h1>{project.titel}</h1>
+                <p>{project.beschrijving}</p>
+                <dl className="detail-facts">
+                    <dt>ID</dt>
+                    <dd>{project.id}</dd>
+                    <dt>Datum</dt>
+                    <dd>
+                        <time dateTime={project.datum}>
+                            {new Date(project.datum).toLocaleDateString("nl-NL")}
+                        </time>
+                    </dd>
+                </dl>
+                {project.gitHubUrl && (
+                    <p><a href={project.gitHubUrl} target="_blank" rel="noreferrer">Bekijk op GitHub</a></p>
+                )}
+                {deleteError && <p className="error-message" role="alert">{deleteError}</p>}
+                {canEdit && (
+                    <div className="card-actions">
+                        <Link to={`/projects/${project.id}/edit`}>Wijzigen</Link>
+                        <button
+                            className="button-danger"
+                            type="button"
+                            onClick={() => handleDelete(project)}
+                            disabled={isDeleting}
+                        >
+                            {isDeleting ? "Verwijderen..." : "Verwijderen"}
+                        </button>
+                    </div>
+                )}
+            </article>
         </main>
     );
 }

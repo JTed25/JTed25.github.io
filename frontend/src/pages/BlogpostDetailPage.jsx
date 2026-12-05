@@ -73,26 +73,29 @@ export default function BlogpostDetailPage() {
     }
 
     return (
-        <main>
-            <Link to="/blogposts">Terug naar blogposts</Link>
-            {canEdit && <>{" | "}<Link to={`/blogposts/${blogpost.id}/edit`}>Blogpost wijzigen</Link></>}
-            {canEdit && <>{" | "}<button
-                type="button"
-                onClick={() => handleDelete(blogpost)}
-                disabled={isDeleting}
-            >
-                {isDeleting ? "Verwijderen..." : "Blogpost verwijderen"}
-            </button></>}
-            {deleteError && <p role="alert">{deleteError}</p>}
-            <article>
+        <main className="page">
+            <Link className="back-link" to="/blogposts">← Terug naar blogposts</Link>
+            <article className="detail-card">
+                <time className="tag" dateTime={blogpost.publicatiedatum}>
+                    {new Date(blogpost.publicatiedatum).toLocaleDateString("nl-NL")}
+                </time>
                 <h1>{blogpost.titel}</h1>
-                <p>
-                    <time dateTime={blogpost.publicatiedatum}>
-                        {new Date(blogpost.publicatiedatum).toLocaleDateString("nl-NL")}
-                    </time>
-                </p>
-                <p>ID: {blogpost.id}</p>
-                <div style={{ whiteSpace: "pre-wrap" }}>{blogpost.inhoud}</div>
+                <p className="article-body">{blogpost.inhoud}</p>
+                <p className="muted">Blogpost-ID: {blogpost.id}</p>
+                {deleteError && <p className="error-message" role="alert">{deleteError}</p>}
+                {canEdit && (
+                    <div className="card-actions">
+                        <Link to={`/blogposts/${blogpost.id}/edit`}>Wijzigen</Link>
+                        <button
+                            className="button-danger"
+                            type="button"
+                            onClick={() => handleDelete(blogpost)}
+                            disabled={isDeleting}
+                        >
+                            {isDeleting ? "Verwijderen..." : "Verwijderen"}
+                        </button>
+                    </div>
+                )}
             </article>
         </main>
     );

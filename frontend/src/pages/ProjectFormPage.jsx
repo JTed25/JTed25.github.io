@@ -16,6 +16,11 @@ export default function ProjectFormPage() {
     const { user, loading: authLoading } = useAuth();
     const isEditing = Boolean(id);
     const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin");
+    const accessCode = user ? 403 : 401;
+    const accessTitle = user ? "Toegang geweigerd" : "Niet ingelogd";
+    const accessMessage = user
+        ? "403 Forbidden: Je bent ingelogd, maar je hebt de rol Editor of Admin nodig om projecten te beheren."
+        : "401 Unauthorized: Je bent niet ingelogd. Log in om projecten te beheren.";
     const [project, setProject] = useState(emptyProject);
     const [loading, setLoading] = useState(isEditing);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -85,28 +90,28 @@ export default function ProjectFormPage() {
 
     if (!canEdit) {
         return (
-            <main>
-                <h1>Project beheren</h1>
-                <p role="alert">
-                    Je hebt de rol Editor of Admin nodig om projecten aan te maken of te wijzigen.
-                </p>
+            <main className="page">
+                <h1>{accessCode} - {accessTitle}</h1>
+                <p role="alert">{accessMessage}</p>
                 {!user && <Link to="/login">Inloggen</Link>}
             </main>
         );
     }
 
     if (loading) {
-        return <p>Project laden...</p>;
+        return <p className="loading-message">Project laden...</p>;
     }
 
     return (
-        <main>
-            <Link to={isEditing ? `/projects/${id}` : "/projects"}>
+        <main className="page">
+            <Link className="back-link" to={isEditing ? `/projects/${id}` : "/projects"}>
                 {isEditing ? "Terug naar project" : "Terug naar projecten"}
             </Link>
+            <p className="subtitle">Projecten</p>
             <h1>{isEditing ? "Project wijzigen" : "Project aanmaken"}</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
+            <p className="muted">Vul de gegevens van het project in.</p>
+            <form className="form" onSubmit={handleSubmit}>
+                <div className="field">
                     <label htmlFor="project-title">Titel</label>
                     <input
                         id="project-title"
@@ -116,7 +121,7 @@ export default function ProjectFormPage() {
                         required
                     />
                 </div>
-                <div>
+                <div className="field">
                     <label htmlFor="project-description">Beschrijving</label>
                     <textarea
                         id="project-description"
@@ -127,7 +132,7 @@ export default function ProjectFormPage() {
                         required
                     />
                 </div>
-                <div>
+                <div className="field">
                     <label htmlFor="project-category">Categorie</label>
                     <input
                         id="project-category"
@@ -137,7 +142,7 @@ export default function ProjectFormPage() {
                         required
                     />
                 </div>
-                <div>
+                <div className="field">
                     <label htmlFor="project-github">GitHub-URL</label>
                     <input
                         id="project-github"
@@ -148,8 +153,8 @@ export default function ProjectFormPage() {
                         required
                     />
                 </div>
-                {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={isSubmitting}>
+                {error && <p className="error-message" role="alert">{error}</p>}
+                <button className="button button-primary" type="submit" disabled={isSubmitting}>
                     {isSubmitting ? "Opslaan..." : isEditing ? "Wijzigingen opslaan" : "Project aanmaken"}
                 </button>
             </form>

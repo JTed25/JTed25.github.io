@@ -67,11 +67,11 @@ export async function deleteBlogpost(id) {
 
 function getBlogpostRequestError(response, fallback) {
     if (response.status === 401) {
-        return "Je moet ingelogd zijn om blogposts te beheren.";
+        return "401 Unauthorized: Je moet ingelogd zijn om blogposts te beheren.";
     }
 
     if (response.status === 403) {
-        return "Je hebt de rol Editor of Admin nodig om blogposts te beheren.";
+        return "403 Forbidden: Je hebt de rol Editor of Admin nodig om blogposts te beheren.";
     }
 
     if (response.status === 404) {

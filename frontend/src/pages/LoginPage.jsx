@@ -34,40 +34,43 @@ export default function LoginPage() {
     }
 
     return (
-        <main>
-            <h1>Inloggen</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="login-email">E-mailadres</label>
-                    <input
-                        id="login-email"
-                        type="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={event => setEmail(event.target.value)}
-                        required
-                    />
-                </div>
-                <div>
-                    <label htmlFor="login-password">Wachtwoord</label>
-                    <input
-                        id="login-password"
-                        type="password"
-                        autoComplete="current-password"
-                        value={password}
-                        onChange={event => setPassword(event.target.value)}
-                        required
-                    />
-                </div>
-                {error && <p role="alert">{error}</p>}
-                {success && <p role="status">Je bent succesvol ingelogd.</p>}
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Inloggen..." : "Inloggen"}
-                </button>
-            </form>
-            <p>
-                Nog geen account? <Link to="/register">Registreren</Link>
-            </p>
+        <main className="page">
+            <div className="auth-card">
+                <p className="subtitle">Account</p>
+                <h1>Inloggen</h1>
+                <form className="form" onSubmit={handleSubmit}>
+                    <div className="field">
+                        <label htmlFor="login-email">E-mailadres</label>
+                        <input
+                            id="login-email"
+                            type="email"
+                            autoComplete="email"
+                            value={email}
+                            onChange={event => setEmail(event.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="field">
+                        <label htmlFor="login-password">Wachtwoord</label>
+                        <input
+                            id="login-password"
+                            type="password"
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={event => setPassword(event.target.value)}
+                            required
+                        />
+                    </div>
+                    {error && <p className="error-message" role="alert">{error}</p>}
+                    {success && <p className="success-message" role="status">Je bent succesvol ingelogd.</p>}
+                    <button className="button button-primary" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Inloggen..." : "Inloggen"}
+                    </button>
+                </form>
+                <p className="muted">
+                    Nog geen account? <Link to="/register">Registreren</Link>
+                </p>
+            </div>
         </main>
     );
 }

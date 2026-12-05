@@ -14,6 +14,11 @@ export default function BlogpostFormPage() {
     const { user, loading: authLoading } = useAuth();
     const isEditing = Boolean(id);
     const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin");
+    const accessCode = user ? 403 : 401;
+    const accessTitle = user ? "Toegang geweigerd" : "Niet ingelogd";
+    const accessMessage = user
+        ? "403 Forbidden: Je bent ingelogd, maar je hebt de rol Editor of Admin nodig om blogposts te beheren."
+        : "401 Unauthorized: Je bent niet ingelogd. Log in om blogposts te beheren.";
     const [blogpost, setBlogpost] = useState(emptyBlogpost);
     const [loading, setLoading] = useState(isEditing);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,28 +86,28 @@ export default function BlogpostFormPage() {
 
     if (!canEdit) {
         return (
-            <main>
-                <h1>Blogpost beheren</h1>
-                <p role="alert">
-                    Je hebt de rol Editor of Admin nodig om blogposts aan te maken of te wijzigen.
-                </p>
+            <main className="page">
+                <h1>{accessCode} - {accessTitle}</h1>
+                <p role="alert">{accessMessage}</p>
                 {!user && <Link to="/login">Inloggen</Link>}
             </main>
         );
     }
 
     if (loading) {
-        return <p>Blogpost laden...</p>;
+        return <p className="loading-message">Blogpost laden...</p>;
     }
 
     return (
-        <main>
-            <Link to={isEditing ? `/blogposts/${id}` : "/blogposts"}>
+        <main className="page">
+            <Link className="back-link" to={isEditing ? `/blogposts/${id}` : "/blogposts"}>
                 {isEditing ? "Terug naar blogpost" : "Terug naar blogposts"}
             </Link>
+            <p className="subtitle">Blogposts</p>
             <h1>{isEditing ? "Blogpost wijzigen" : "Blogpost aanmaken"}</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
+            <p className="muted">Vul de titel en inhoud van de blogpost in.</p>
+            <form className="form" onSubmit={handleSubmit}>
+                <div className="field">
                     <label htmlFor="blogpost-title">Titel</label>
                     <input
                         id="blogpost-title"
@@ -112,7 +117,7 @@ export default function BlogpostFormPage() {
                         required
                     />
                 </div>
-                <div>
+                <div className="field">
                     <label htmlFor="blogpost-content">Inhoud</label>
                     <textarea
                         id="blogpost-content"
@@ -123,8 +128,8 @@ export default function BlogpostFormPage() {
                         required
                     />
                 </div>
-                {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={isSubmitting}>
+                {error && <p className="error-message" role="alert">{error}</p>}
+                <button className="button button-primary" type="submit" disabled={isSubmitting}>
                     {isSubmitting ? "Opslaan..." : isEditing ? "Wijzigingen opslaan" : "Blogpost aanmaken"}
                 </button>
             </form>
