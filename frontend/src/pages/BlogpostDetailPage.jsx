@@ -1,10 +1,33 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getBlogpost } from "../api/blogpostsAPI";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { deleteBlogpost, getBlogpost } from "../api/blogpostsAPI";
+import { useAuth } from "../AuthContext";
 
 export default function BlogpostDetailPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
+    const { user } = useAuth();
+    const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin");
     const [result, setResult] = useState(null);
+    const [deleteError, setDeleteError] = useState("");
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    async function handleDelete(blogpost) {
+        if (!window.confirm(`Weet je zeker dat je "${blogpost.titel}" wilt verwijderen?`)) {
+            return;
+        }
+
+        setIsDeleting(true);
+        setDeleteError("");
+
+        try {
+            await deleteBlogpost(blogpost.id);
+            navigate("/blogposts");
+        } catch (requestError) {
+            setDeleteError(requestError.message);
+            setIsDeleting(false);
+        }
+    }
 
     useEffect(() => {
         let cancelled = false;
@@ -52,6 +75,15 @@ export default function BlogpostDetailPage() {
     return (
         <main>
             <Link to="/blogposts">Terug naar blogposts</Link>
+            {canEdit && <>{" | "}<Link to={`/blogposts/${blogpost.id}/edit`}>Blogpost wijzigen</Link></>}
+            {canEdit && <>{" | "}<button
+                type="button"
+                onClick={() => handleDelete(blogpost)}
+                disabled={isDeleting}
+            >
+                {isDeleting ? "Verwijderen..." : "Blogpost verwijderen"}
+            </button></>}
+            {deleteError && <p role="alert">{deleteError}</p>}
             <article>
                 <h1>{blogpost.titel}</h1>
                 <p>

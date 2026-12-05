@@ -6,6 +6,8 @@ import BlogpostsPage from './pages/BlogpostsPage';
 import BlogpostDetailPage from './pages/BlogpostDetailPage';
 import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
+import ProjectFormPage from './pages/ProjectFormPage';
+import BlogpostFormPage from './pages/BlogpostFormPage';
 import { useAuth } from './AuthContext';
 
 function Home() {
@@ -59,8 +61,12 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/new" element={<ProjectFormPage />} />
+        <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/blogposts" element={<BlogpostsPage />} />
+        <Route path="/blogposts/new" element={<BlogpostFormPage />} />
+        <Route path="/blogposts/:id/edit" element={<BlogpostFormPage />} />
         <Route path="/blogposts/:id" element={<BlogpostDetailPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />

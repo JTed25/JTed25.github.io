@@ -1,10 +1,33 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getProject } from "../api/projectsAPI";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { deleteProject, getProject } from "../api/projectsAPI";
+import { useAuth } from "../AuthContext";
 
 export default function ProjectDetailPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
+    const { user } = useAuth();
+    const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin");
     const [result, setResult] = useState(null);
+    const [deleteError, setDeleteError] = useState("");
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    async function handleDelete(project) {
+        if (!window.confirm(`Weet je zeker dat je "${project.titel}" wilt verwijderen?`)) {
+            return;
+        }
+
+        setIsDeleting(true);
+        setDeleteError("");
+
+        try {
+            await deleteProject(project.id);
+            navigate("/projects");
+        } catch (requestError) {
+            setDeleteError(requestError.message);
+            setIsDeleting(false);
+        }
+    }
 
     useEffect(() => {
         let cancelled = false;
@@ -52,6 +75,15 @@ export default function ProjectDetailPage() {
     return (
         <main>
             <Link to="/projects">Terug naar projecten</Link>
+            {canEdit && <>{" | "}<Link to={`/projects/${project.id}/edit`}>Project wijzigen</Link></>}
+            {canEdit && <>{" | "}<button
+                type="button"
+                onClick={() => handleDelete(project)}
+                disabled={isDeleting}
+            >
+                {isDeleting ? "Verwijderen..." : "Project verwijderen"}
+            </button></>}
+            {deleteError && <p role="alert">{deleteError}</p>}
             <h1>{project.titel}</h1>
             <p>{project.beschrijving}</p>
             <dl>
