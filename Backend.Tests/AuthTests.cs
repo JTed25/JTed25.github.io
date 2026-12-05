@@ -88,4 +88,37 @@ public class AuthTests : IClassFixture<TestWebApplicationFactory>
             HttpStatusCode.Unauthorized,
             response.StatusCode);
     }
+
+    [Fact]
+    public async Task CurrentUser_ReturnsGuestRole_AndLogoutClearsSession()
+    {
+        var email = $"{Guid.NewGuid()}@test.nl";
+        const string password = "Test123!";
+
+        var registerResponse = await _client.PostAsJsonAsync("/api/auth/register", new
+        {
+            Email = email,
+            Wachtwoord = password
+        });
+        Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
+
+        var loginResponse = await _client.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = email,
+            Wachtwoord = password
+        });
+        Assert.Equal(HttpStatusCode.OK, loginResponse.StatusCode);
+
+        var currentUserResponse = await _client.GetAsync("/api/auth/me");
+        Assert.Equal(HttpStatusCode.OK, currentUserResponse.StatusCode);
+        var currentUser = await currentUserResponse.Content.ReadAsStringAsync();
+        Assert.Contains(email, currentUser);
+        Assert.Contains("Gast", currentUser);
+
+        var logoutResponse = await _client.PostAsync("/api/auth/logout", content: null);
+        Assert.Equal(HttpStatusCode.OK, logoutResponse.StatusCode);
+
+        var afterLogoutResponse = await _client.GetAsync("/api/auth/me");
+        Assert.Equal(HttpStatusCode.Unauthorized, afterLogoutResponse.StatusCode);
+    }
 }

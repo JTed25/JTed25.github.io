@@ -342,3 +342,22 @@ C:\Users\Jeted\OneDrive\Portfolioproject\Backend\obj\Debug\net10.0\refint\Backen
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\obj\Debug\net10.0\Backend.pdb
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\obj\Debug\net10.0\Backend.genruntimeconfig.cache
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\obj\Debug\net10.0\ref\Backend.dll
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\appsettings.Development.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\appsettings.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\Backend.deps.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\Backend.runtimeconfig.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\Backend.staticwebassets.endpoints.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\WPFW Opdracht 3.deps.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\WPFW Opdracht 3.runtimeconfig.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\bin\Debug\net10.0\WPFW Opdracht 3.staticwebassets.endpoints.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.staticwebassets.endpoints.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.exe
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.deps.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.runtimeconfig.json
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.dll
+C:\Users\Jeted\.copilot\session-state\161b1867-d2ae-441f-b62e-c67b6a33b2b2\files\backend-runtime\Debug\net10.0\Backend.pdb

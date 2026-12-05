@@ -9,5 +9,7 @@ public static class AuthEndpoints
 
         group.MapRegister();
         group.MapLogin();
+        group.MapCurrentUser();
+        group.MapLogout();
     }
 }

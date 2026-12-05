@@ -1,30 +1,41 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getProjects } from "../api/projectsAPI";
 
 export default function ProjectsPage() {
     const [projects, setProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch("http://localhost:5016/api/projects")
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            setProjects(data);
-        })
-        .catch(error => {
-            console.error(error);
-        });
+        getProjects()
+            .then(setProjects)
+            .catch(error => setError(error.message))
+            .finally(() => setLoading(false));
     }, []);
-
-    console.log(projects);
 
     return (
         <div>
             <h1>Projecten</h1>
-            <p>Aantal projecten: {projects.length}</p>
+            {loading && <p>Projecten laden...</p>}
 
-            <pre>
-                {JSON.stringify(projects, null, 2)}
-            </pre>
+            {error && <p role="alert">Projecten laden mislukt: {error}</p>}
+
+            {!loading && !error && projects.length === 0 && (
+                <p>Geen projecten gevonden.</p>
+            )}
+
+            {!loading && !error && projects.length > 0 && (
+                <ul>
+                    {projects.map(project => (
+                        <li key={project.id}>
+                            <Link to={`/projects/${project.id}`}>
+                                {project.titel}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }
