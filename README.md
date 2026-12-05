@@ -108,7 +108,7 @@ Voorbeeld
 De API geeft een authenticatiecookie bij een succesvolle login. Deze cookie wordt gebruikt om beveiligde routes te benaderen.
 
 Rollen:
-Er zijn drie rollen die de appllicatie gebruikt:
+Er zijn drie rollen die de applicatie gebruikt:
 Admin: Admins hebben dezelfde rechten als Editor.
 Editor: Editors mogen projecten en blogpost aanmaken, wijzigen en verwijderen.
 Gast: Iedereen is als gast geregistreerd. Ze mogen projecten en blogposts bekijken, maar niet aanmaken, wijzigen of verwijderen.
@@ -129,6 +129,7 @@ Als gast ingelogd: 403 Forbidden
 Als Editor/Admin ingelogd:
 200 Ok
 201 Created
+203 Unauthorized
 204 No Content
 
 Opnieuw inloggen na rolwijziging:
@@ -174,3 +175,78 @@ AuthTests.cs:
 - Registreren met een al bestaand e-mailadres retourneert 400 Bad Request.
 - Inloggen met geldige gegevens retourneert 200 OK.
 - Inloggen met ongeldige gegevens retourneert 401 Unauthorized.
+
+API starten:
+zie 'Applicatie starten'.
+
+Swagger bezoeken:
+zie 'Het openen van swagger'.
+
+Frontend starten:
+Open een tweede terminal in de map frontend en voer de volgende commando uit:
+npm run dev
+
+Hiermee wordt de Reacht-app gestart via Vite en is bereikbaar via:
+http://localhost:5173
+
+Database aanmaken:
+Migratie toevoegen: dotnet ef migrations add InitialCreate
+Database aanmaken of bijwerken: dotnet ef update database
+
+Lokale koppeling tussen frontend en backend:
+De React-app communiceert met de ASP.NET Core API via HTTP-request.
+Tijdens de lokale ontwikkeling wordt een Vite Prixoy gebruikt:
+
+server: {
+  proxy: {
+    "/api": {
+      target: "http://localhost:5016",
+      changeOrigin: true
+    }
+  }
+}
+
+Hierdoor kunnen API-calls vanuit React worden uitgevoerd met: 
+fetch("/api/projects") zonder CORS-problemen.
+
+De communcicatiestroom is:
+React Component
+|
+v
+projectsAPI.js / blogpostsAPI.js / authAPI.js
+|
+v
+ASP.NET Core API
+|
+v
+Entity Framework Core
+|
+v
+SQL Server
+
+Frontend build:
+Voer deze commando uit in de terminal op frontend: 
+npm run build
+
+Voorbeelduitvoer:
+> frontend@0.0.0 build
+> vite build
+
+built in X.XXs
+
+Backend tests:
+Alle bestaande backendtests blijven slagen.
+Tests uitvoeren (in terminal op map Backend.Test door 'cd Backend.Test): 
+dotnet tests
+
+Voorbeelduitvoer: 
+Passed! XX tests passed.
+
+Cookie- en CSRF-aandachtspunten:
+Authenticatie wordt afgehandeld met ASP.NET Core Identity en cookies.
+Voor een productieomgeving moet er op deze punten gelet worden:
+-HTTPS afdwingen.
+-Secure cookies gebruiken.
+-SameSite-instellingen controleren.
+-CSRF-bescherming configureren voor beschrijfacties.
+-Connection strings en secrets buiten de repository opslaan.
