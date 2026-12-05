@@ -294,7 +294,6 @@ C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Micro
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.AspNetCore.Mvc.Testing.dll
-C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.AspNetCore.TestHost.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend.Tests\bin\Release\net10.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll

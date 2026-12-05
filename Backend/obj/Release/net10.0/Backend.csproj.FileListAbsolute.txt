@@ -10,7 +10,6 @@ C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Azure.Core.
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Azure.Identity.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Humanizer.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Microsoft.Build.Framework.dll
 C:\Users\Jeted\OneDrive\Portfolioproject\Backend\bin\Release\net10.0\Microsoft.CodeAnalysis.dll
