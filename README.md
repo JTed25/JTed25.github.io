@@ -289,6 +289,6 @@ Voor publicatie naar Azure Container Registry en Azure Container Apps voeg je de
 
 Voeg onder **Secrets** ook `AZURE_CREDENTIALS` toe als JSON van een service principal. Deze principal heeft rechten nodig om images naar de ACR te pushen en de Container Apps bij te werken. De Container Apps moeten zelf pull-toegang tot de ACR hebben. Zolang `AZURE_DEPLOY_ENABLED` niet op `true` staat, voert de workflow wel de controles uit maar publiceert hij niet.
 
-Maak beide Container Apps vooraf aan in dezelfde Container Apps Environment. De backend-app gebruikt interne ingress op poort `8080` en heet `backend`, zodat de Nginx-proxy in de frontend hem op `http://backend:8080` kan bereiken. Configureer frontend-ingress als extern en geef de Container Apps pull-rechten op de ACR.
+Maak beide Container Apps vooraf aan in dezelfde Container Apps Environment. De backend-app heet `backend` en gebruikt interne HTTP-ingress met target port `8080`. Stel in de frontend Container App `API_PROXY_URL` in op `http://backend`; de interne ingress routeert dit naar de backend-container. Lokaal gebruikt Compose `http://backend:8080`. Configureer frontend-ingress als extern en geef de Container Apps pull-rechten op de ACR.
 
 De testdatabase in de workflow is tijdelijk en gebruikt een testwachtwoord dat alleen voor die wegwerpcontainer geldt. Gebruik dat wachtwoord niet voor je lokale database of Azure.
