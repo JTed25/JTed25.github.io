@@ -176,8 +176,33 @@ AuthTests.cs:
 - Inloggen met geldige gegevens retourneert 200 OK.
 - Inloggen met ongeldige gegevens retourneert 401 Unauthorized.
 
-API starten:
+## API starten
 zie 'Applicatie starten'.
+
+## Lokaal uitvoeren met Docker Compose
+
+Docker Compose start de frontend, backend en SQL Server.
+De frontend is bereikbaar op <http://localhost:8080>.
+API-verzoeken onder `/api` worden via Nginx naar de backend doorgestuurd.
+De database is vervolgens op de host alleen bereikbaar via `localhost:1433`.
+
+1. Kopieer `.env.example` naar `.env` en vervang `MSSQL_SA_PASSWORD` door een eigen sterk lokaal wachtwoord. `.env` wordt niet door Git bijgehouden.
+2. Start eerst de database: `docker compose up -d db`.
+3. Pas de EF Core-migraties toe vanuit PowerShell in de repository-root:
+
+   ```powershell
+   $settings = Get-Content .env | ConvertFrom-StringData
+   $env:ConnectionStrings__PortfolioDb = "Server=127.0.0.1,1433;Database=PortfolioDb;User Id=sa;Password=$($settings.MSSQL_SA_PASSWORD);Encrypt=True;TrustServerCertificate=True;"
+   dotnet ef database update --project Backend/Backend.csproj
+   Remove-Item Env:\ConnectionStrings__PortfolioDb
+   Remove-Variable settings
+   ```
+
+   Hiervoor moet de EF Core CLI (`dotnet-ef`) geïnstalleerd zijn.
+4. Bouw en start alle services: `docker compose up --build -d`.
+5. Controleer de services met `docker compose ps` en open <http://localhost:8080>.
+
+`docker compose down` stopt en verwijdert de containers, maar behoudt de SQL Server-data in het benoemde volume `sqlserver_data`. Gebruik `docker compose down -v` niet als je die data wilt bewaren.
 
 Swagger bezoeken:
 zie 'Het openen van swagger'.
@@ -236,8 +261,8 @@ built in X.XXs
 
 Backend tests:
 Alle bestaande backendtests blijven slagen.
-Tests uitvoeren (in terminal op map Backend.Test door 'cd Backend.Test): 
-dotnet tests
+Voer de tests uit vanuit de repository-root:
+dotnet test Backend.Tests/Backend.Tests.csproj
 
 Voorbeelduitvoer: 
 Passed! XX tests passed.
@@ -250,3 +275,20 @@ Voor een productieomgeving moet er op deze punten gelet worden:
 -SameSite-instellingen controleren.
 -CSRF-bescherming configureren voor beschrijfacties.
 -Connection strings en secrets buiten de repository opslaan.
+
+## GitHub Actions en Azure-publicatie
+
+De workflow `.github/workflows/deploy.yml` start automatisch bij een push naar `main` en kan ook handmatig worden gestart. De `checks`-job gebruikt een tijdelijke SQL Server-container, voert EF Core-migraties uit op de CI-testdatabase, draait de bestaande backendtests en bouwt de frontend. De images worden alleen gepubliceerd als deze controles slagen.
+
+Voor publicatie naar Azure Container Registry en Azure Container Apps voeg je deze repositoryvariabelen toe onder **Settings > Secrets and variables > Actions > Variables**:
+
+- `AZURE_DEPLOY_ENABLED` met waarde `true`
+- `ACR_NAME` en `ACR_LOGIN_SERVER`
+- `AZURE_RESOURCE_GROUP`
+- `AZURE_CONTAINER_APP_BACKEND` en `AZURE_CONTAINER_APP_FRONTEND`
+
+Voeg onder **Secrets** ook `AZURE_CREDENTIALS` toe als JSON van een service principal. Deze principal heeft rechten nodig om images naar de ACR te pushen en de Container Apps bij te werken. De Container Apps moeten zelf pull-toegang tot de ACR hebben. Zolang `AZURE_DEPLOY_ENABLED` niet op `true` staat, voert de workflow wel de controles uit maar publiceert hij niet.
+
+Maak beide Container Apps vooraf aan in dezelfde Container Apps Environment. De backend-app gebruikt interne ingress op poort `8080` en heet `backend`, zodat de Nginx-proxy in de frontend hem op `http://backend:8080` kan bereiken. Configureer frontend-ingress als extern en geef de Container Apps pull-rechten op de ACR.
+
+De testdatabase in de workflow is tijdelijk en gebruikt een testwachtwoord dat alleen voor die wegwerpcontainer geldt. Gebruik dat wachtwoord niet voor je lokale database of Azure.
