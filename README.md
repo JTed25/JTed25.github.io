@@ -286,8 +286,9 @@ Voor publicatie naar Azure Container Registry en Azure Container Apps voeg je de
 - `ACR_NAME` en `ACR_LOGIN_SERVER`
 - `AZURE_RESOURCE_GROUP`
 - `AZURE_CONTAINER_APP_BACKEND` en `AZURE_CONTAINER_APP_FRONTEND`
+- `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` en `AZURE_SUBSCRIPTION_ID` voor de user-assigned managed identity
 
-Voeg onder **Secrets** ook `AZURE_CREDENTIALS` toe als JSON van een service principal. Deze principal heeft rechten nodig om images naar de ACR te pushen en de Container Apps bij te werken. De Container Apps moeten zelf pull-toegang tot de ACR hebben. Zolang `AZURE_DEPLOY_ENABLED` niet op `true` staat, voert de workflow wel de controles uit maar publiceert hij niet.
+De workflow meldt zich aan bij Azure met OpenID Connect (OIDC); er is geen client secret nodig. Configureer voor de user-assigned managed identity een federated credential die de GitHub-repository en branch `main` vertrouwt. De identiteit heeft `Contributor` nodig op de resource group en `AcrPush` op de ACR. De Container Apps moeten zelf pull-toegang tot de ACR hebben. Zolang `AZURE_DEPLOY_ENABLED` niet op `true` staat, voert de workflow wel de controles uit maar publiceert hij niet.
 
 Maak beide Container Apps vooraf aan in dezelfde Container Apps Environment. De backend-app heet `backend` en gebruikt interne HTTP-ingress met target port `8080`. Stel in de frontend Container App `API_PROXY_URL` in op `http://backend`; de interne ingress routeert dit naar de backend-container. Lokaal gebruikt Compose `http://backend:8080`. Configureer frontend-ingress als extern en geef de Container Apps pull-rechten op de ACR.
 
