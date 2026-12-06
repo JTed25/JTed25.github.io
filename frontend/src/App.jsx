@@ -91,7 +91,7 @@ export default function App() {
         </Routes>
       </div>
       <footer className="site-footer">
-        <span>© {currentYear} Portfolio</span>
+        <span>© {currentYear} Portfolio - Azure update 2</span>
       </footer>
     </div>
   )
