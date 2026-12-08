@@ -63,6 +63,7 @@
   border-radius: 4px;
   object-fit: cover;
 }
+.ghibli-image { object-fit: contain; }
 .about-card { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.45fr); }
 .about-card h2 { margin-top: 0; }
 .contact-section { margin-top: 48px; }
