@@ -1,5 +1,4 @@
 import { useState } from "react";
-import marioImage from "../../../Front-end/Images/Mario en ik.jpg";
 
 const emptyContact = {
     naam: "",
@@ -86,7 +85,7 @@ export default function WhoAmIPage() {
                         gamen leuk vind en programmeren interessant vind.
                     </p>
                 </div>
-                <img className="about-image" src={marioImage} alt="Juan en Mario" />
+                <img className="about-image" src="/images/mario-en-ik.jpg" alt="Juan en Mario" />
             </section>
 
             <section className="contact-section" aria-labelledby="contact-heading">
