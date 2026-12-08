@@ -1,80 +1,52 @@
+import { apiRequest } from "./apiClient";
+
 export async function getProjects() {
-    const response = await fetch("/api/projects");
-
-    if (!response.ok) {
-        throw new Error("Kan projecten niet ophalen");
-    }
-
-    return response.json();
+    return apiRequest("/api/projects", {
+        errorMessage: "Kan projecten niet ophalen.",
+    });
 }
 
 export async function getProject(id) {
-    const response = await fetch(`/api/projects/${id}`);
-
-    if (!response.ok) {
-        if (response.status === 404) {
-            throw new Error(`Project met ID ${id} niet gevonden`);
-        }
-
-        throw new Error(`Kan project met ID ${id} niet ophalen`);
-    }
-
-    return response.json();
+    return apiRequest(`/api/projects/${id}`, {
+        errorMessage: status => status === 404
+            ? `Project met ID ${id} niet gevonden.`
+            : `Kan project met ID ${id} niet ophalen.`,
+    });
 }
 
 export async function createProject(project) {
-    const response = await fetch("/api/projects", {
+    return apiRequest("/api/projects", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(project),
-        credentials: "include",
+        body: project,
+        errorMessage: status => getProjectRequestError(status, "Project aanmaken mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getProjectRequestError(response, "Project aanmaken mislukt"));
-    }
-
-    return response.json();
 }
 
 export async function updateProject(id, project) {
-    const response = await fetch(`/api/projects/${id}`, {
+    return apiRequest(`/api/projects/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(project),
-        credentials: "include",
+        body: project,
+        errorMessage: status => getProjectRequestError(status, "Project wijzigen mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getProjectRequestError(response, "Project wijzigen mislukt"));
-    }
 }
 
 export async function deleteProject(id) {
-    const response = await fetch(`/api/projects/${id}`, {
+    return apiRequest(`/api/projects/${id}`, {
         method: "DELETE",
-        credentials: "include",
+        errorMessage: status => getProjectRequestError(status, "Project verwijderen mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getProjectRequestError(response, "Project verwijderen mislukt"));
-    }
 }
 
-function getProjectRequestError(response, fallback) {
-    if (response.status === 401) {
+function getProjectRequestError(status, fallback) {
+    if (status === 401) {
         return "401 Unauthorized: Je moet ingelogd zijn om projecten te beheren.";
     }
 
-    if (response.status === 403) {
+    if (status === 403) {
         return "403 Forbidden: Je hebt de rol Editor of Admin nodig om projecten te beheren.";
     }
 
-    if (response.status === 404) {
+    if (status === 404) {
         return "Project niet gevonden.";
     }
 

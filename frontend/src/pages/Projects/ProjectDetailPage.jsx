@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { deleteProject, getProject } from "../api/projectsAPI";
-import { useAuth } from "../AuthContext";
+import { deleteProject, getProject } from "../../api/projectsAPI";
+import { useAuth } from "../../AuthContext";
 
 export default function ProjectDetailPage() {
     const { id } = useParams();

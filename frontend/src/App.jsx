@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import WhoAmIPage from './pages/WhoAmIPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import BlogpostsPage from './pages/BlogpostsPage';
@@ -11,20 +13,6 @@ import BlogpostFormPage from './pages/BlogpostFormPage';
 import { useAuth } from './AuthContext';
 
 const currentYear = new Date().getFullYear();
-
-function Home() {
-  return (
-    <main className="page home-page">
-      <p className="subtitle">Portfolio</p>
-      <h1>Hallo, ik ben Juan.</h1>
-      <p>Hier vind je mijn projecten en blogposts.</p>
-      <div className="home-actions">
-        <Link className="button button-primary" to="/projects">Bekijk projecten</Link>
-        <Link className="button" to="/blogposts">Lees blogposts</Link>
-      </div>
-    </main>
-  );
-}
 
 function AppHeader() {
   const { user, loading, error, signOut } = useAuth();
@@ -39,8 +27,11 @@ function AppHeader() {
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Hoofdnavigatie">
-        <Link className="brand" to="/">Portfolio</Link>
+        <Link className="brand" to="/">Juan&apos;s portfolio</Link>
         <div className="nav-links">
+          <NavLink to="/whoami" className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}>
+            Wie ben ik
+          </NavLink>
           <NavLink to="/projects" className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}>
             Projecten
           </NavLink>
@@ -77,7 +68,8 @@ export default function App() {
       <AppHeader />
       <div className="route-content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/whoami" element={<WhoAmIPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/new" element={<ProjectFormPage />} />
           <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
@@ -88,10 +80,11 @@ export default function App() {
           <Route path="/blogposts/:id" element={<BlogpostDetailPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<main className="page"><h1>Pagina niet gevonden</h1><Link to="/">Terug naar home</Link></main>} />
         </Routes>
       </div>
       <footer className="site-footer">
-        <span>© {currentYear} Portfolio - Azure update 2</span>
+        <span>© {currentYear} Juan Tedjaatmadja</span>
       </footer>
     </div>
   )

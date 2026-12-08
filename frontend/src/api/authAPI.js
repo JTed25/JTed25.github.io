@@ -1,78 +1,43 @@
-async function postAuth(path, data, fallbackMessage) {
-    const response = await fetch(path, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify(data),
-    });
-
-    const responseBody = await response.text();
-
-    if (!response.ok) {
-        let message = responseBody || fallbackMessage;
-
-        if (responseBody && response.headers.get("content-type")?.includes("application/json")) {
-            const details = JSON.parse(responseBody);
-
-            if (Array.isArray(details)) {
-                message = details
-                    .map(error => error.description)
-                    .filter(Boolean)
-                    .join(" ") || fallbackMessage;
-            } else if (typeof details === "string") {
-                message = details;
-            } else if (details && typeof details === "object") {
-                message = details.detail || details.title || message;
-            }
-        }
-
-        throw new Error(message);
-    }
-
-    return responseBody;
-}
+import { ApiError, apiRequest } from "./apiClient";
 
 export function register(registerData) {
-    return postAuth(
+    return apiRequest(
         "/api/auth/register",
-        registerData,
-        "Registreren is niet gelukt.",
+        {
+            method: "POST",
+            body: registerData,
+            errorMessage: "Registreren is niet gelukt.",
+        },
     );
 }
 
 export function login(loginData) {
-    return postAuth(
+    return apiRequest(
         "/api/auth/login",
-        loginData,
-        "Inloggen is niet gelukt. Controleer je e-mailadres en wachtwoord.",
+        {
+            method: "POST",
+            body: loginData,
+            errorMessage: "Inloggen is niet gelukt. Controleer je e-mailadres en wachtwoord.",
+        },
     );
 }
 
 export async function getCurrentUser() {
-    const response = await fetch("/api/auth/me", {
-        credentials: "include",
-    });
-
-    if (response.status === 401) {
-        return null;
+    try {
+        return await apiRequest("/api/auth/me", {
+            errorMessage: "Kan de inlogstatus niet controleren.",
+        });
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+            return null;
+        }
+        throw error;
     }
-
-    if (!response.ok) {
-        throw new Error("Kan de inlogstatus niet controleren.");
-    }
-
-    return response.json();
 }
 
 export async function logout() {
-    const response = await fetch("/api/auth/logout", {
+    await apiRequest("/api/auth/logout", {
         method: "POST",
-        credentials: "include",
+        errorMessage: "Uitloggen is niet gelukt.",
     });
-
-    if (!response.ok) {
-        throw new Error("Uitloggen is niet gelukt.");
-    }
 }

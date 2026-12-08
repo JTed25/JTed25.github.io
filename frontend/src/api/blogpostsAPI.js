@@ -1,80 +1,52 @@
+import { apiRequest } from "./apiClient";
+
 export async function getBlogposts() {
-    const response = await fetch("/api/blogposts");
-
-    if (!response.ok) {
-        throw new Error("Kan blogposts niet ophalen");
-    }
-
-    return response.json();
+    return apiRequest("/api/blogposts", {
+        errorMessage: "Kan blogposts niet ophalen.",
+    });
 }
 
 export async function getBlogpost(id) {
-    const response = await fetch(`/api/blogposts/${id}`);
-
-    if (!response.ok) {
-        if (response.status === 404) {
-            throw new Error(`Blogpost met ID ${id} niet gevonden`);
-        }
-
-        throw new Error(`Kan blogpost met ID ${id} niet ophalen`);
-    }
-
-    return response.json();
+    return apiRequest(`/api/blogposts/${id}`, {
+        errorMessage: status => status === 404
+            ? `Blogpost met ID ${id} niet gevonden.`
+            : `Kan blogpost met ID ${id} niet ophalen.`,
+    });
 }
 
 export async function createBlogpost(blogpost) {
-    const response = await fetch("/api/blogposts", {
+    return apiRequest("/api/blogposts", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(blogpost),
-        credentials: "include",
+        body: blogpost,
+        errorMessage: status => getBlogpostRequestError(status, "Blogpost aanmaken mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getBlogpostRequestError(response, "Blogpost aanmaken mislukt"));
-    }
-
-    return response.json();
 }
 
 export async function updateBlogpost(id, blogpost) {
-    const response = await fetch(`/api/blogposts/${id}`, {
+    return apiRequest(`/api/blogposts/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(blogpost),
-        credentials: "include",
+        body: blogpost,
+        errorMessage: status => getBlogpostRequestError(status, "Blogpost wijzigen mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getBlogpostRequestError(response, "Blogpost wijzigen mislukt"));
-    }
 }
 
 export async function deleteBlogpost(id) {
-    const response = await fetch(`/api/blogposts/${id}`, {
+    return apiRequest(`/api/blogposts/${id}`, {
         method: "DELETE",
-        credentials: "include",
+        errorMessage: status => getBlogpostRequestError(status, "Blogpost verwijderen mislukt."),
     });
-
-    if (!response.ok) {
-        throw new Error(getBlogpostRequestError(response, "Blogpost verwijderen mislukt"));
-    }
 }
 
-function getBlogpostRequestError(response, fallback) {
-    if (response.status === 401) {
+function getBlogpostRequestError(status, fallback) {
+    if (status === 401) {
         return "401 Unauthorized: Je moet ingelogd zijn om blogposts te beheren.";
     }
 
-    if (response.status === 403) {
+    if (status === 403) {
         return "403 Forbidden: Je hebt de rol Editor of Admin nodig om blogposts te beheren.";
     }
 
-    if (response.status === 404) {
+    if (status === 404) {
         return "Blogpost niet gevonden.";
     }
 

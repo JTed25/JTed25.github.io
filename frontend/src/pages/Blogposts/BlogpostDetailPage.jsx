@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { deleteBlogpost, getBlogpost } from "../api/blogpostsAPI";
-import { useAuth } from "../AuthContext";
+import { deleteBlogpost, getBlogpost } from "../../api/blogpostsAPI";
+import { useAuth } from "../../AuthContext";
 
 export default function BlogpostDetailPage() {
     const { id } = useParams();

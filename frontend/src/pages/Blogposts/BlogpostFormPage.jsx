@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useAuth } from "../AuthContext";
-import { createBlogpost, getBlogpost, updateBlogpost } from "../api/blogpostsAPI";
+import { useAuth } from "../../AuthContext";
+import { createBlogpost, getBlogpost, updateBlogpost } from "../../api/blogpostsAPI";
 
 const emptyBlogpost = {
     titel: "",

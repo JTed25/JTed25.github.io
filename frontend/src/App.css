@@ -45,6 +45,29 @@
 .home-page { padding-top: 90px; }
 .home-page h1 { font-size: 42px; }
 .home-page > p:not(.subtitle) { margin: 12px 0 22px; }
+.ghibli-section { margin-top: 64px; }
+.ghibli-section .page-heading { align-items: flex-end; }
+.ghibli-section h2 { margin: 0; }
+.ghibli-card, .about-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+.ghibli-image, .about-image {
+  width: 100%;
+  max-height: 420px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.about-card { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.45fr); }
+.about-card h2 { margin-top: 0; }
+.contact-section { margin-top: 48px; }
+.contact-section h2 { margin-bottom: 4px; }
+.contact-section .form { max-width: 720px; }
 .page-heading {
   display: flex;
   align-items: center;
@@ -125,4 +148,6 @@ button:disabled { cursor: wait; opacity: 0.6; }
   .nav-actions { margin-left: auto; }
   .page-heading { align-items: flex-start; flex-direction: column; }
   .home-page { padding-top: 56px; }
+  .ghibli-card, .about-card { grid-template-columns: 1fr; }
+  .about-image { max-height: 360px; }
 }

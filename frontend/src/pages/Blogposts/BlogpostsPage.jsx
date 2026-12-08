@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { deleteBlogpost, getBlogposts } from "../api/blogpostsAPI";
-import { useAuth } from "../AuthContext";
+import { deleteBlogpost, getBlogposts } from "../../api/blogpostsAPI";
+import { useAuth } from "../../AuthContext";
 
 export default function BlogpostsPage() {
     const { user } = useAuth();

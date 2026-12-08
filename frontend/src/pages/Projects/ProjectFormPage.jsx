@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useAuth } from "../AuthContext";
-import { createProject, getProject, updateProject } from "../api/projectsAPI";
+import { useAuth } from "../../AuthContext";
+import { createProject, getProject, updateProject } from "../../api/projectsAPI";
 
 const emptyProject = {
     titel: "",
