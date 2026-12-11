@@ -7,7 +7,7 @@ export default function BlogpostDetailPage() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { user } = useAuth();
-    const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin");
+    const canEdit = user?.roles.some(role => role === "Editor" || role === "Admin") ?? false;
     const [result, setResult] = useState(null);
     const [deleteError, setDeleteError] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);

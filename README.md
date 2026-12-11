@@ -1,5 +1,5 @@
 Mijn website: https://jted25.github.io/Front-end/HTML/
-Lokale website via compose: https://localhost:8080
+Lokale website via compose: http://localhost:8080
 Publieke website (met React, Docker en Azure): https://frontend.calmmoss-5ee2551f.belgiumcentral.azurecontainerapps.io/
 
 Gekozen API-stijl:
