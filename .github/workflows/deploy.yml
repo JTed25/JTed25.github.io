@@ -58,7 +58,15 @@ jobs:
         run: dotnet ef database update --project Backend/Backend.csproj --configuration Release
 
       - name: Run backend tests
-        run: dotnet test Backend.Tests/Backend.Tests.csproj --configuration Release
+        run: dotnet test Backend.Tests/Backend.Tests.csproj --configuration Release --logger "trx;LogFileName=backend-tests.trx" --results-directory TestResults
+
+      - name: Upload backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: TestResults/*.trx
+          if-no-files-found: warn
 
       - name: Install frontend dependencies
         working-directory: frontend

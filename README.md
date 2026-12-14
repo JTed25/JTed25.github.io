@@ -282,6 +282,8 @@ Voor een productieomgeving moet er op deze punten gelet worden:
 
 De workflow `.github/workflows/deploy.yml` start automatisch bij een push naar `main` en kan ook handmatig worden gestart. De `checks`-job gebruikt een tijdelijke SQL Server-container, voert EF Core-migraties uit op de CI-testdatabase, draait de bestaande backendtests en bouwt de frontend. De images worden alleen gepubliceerd als deze controles slagen.
 
+De backendtests zijn zichtbaar in de stap **Run backend tests** van de `checks`-job. De workflow slaat daarnaast het TRX-testrapport op als artifact met de naam `backend-test-results` (ook wanneer tests mislukken, zolang er een rapportbestand is). Open na een run **Actions**, selecteer de run en download het artifact onder **Artifacts** om de testresultaten te bewaren of te tonen bij een demonstratie.
+
 Voor publicatie naar Azure Container Registry en Azure Container Apps voeg je deze repositoryvariabelen toe onder **Settings > Secrets and variables > Actions > Variables**:
 
 - `AZURE_DEPLOY_ENABLED` met waarde `true`
