@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { deleteProject, getProjects } from "../../api/projectsAPI";
 import { useAuth } from "../../AuthContext";
+import ProjectCard from "../../components/ProjectCard";
 
 export default function ProjectsPage() {
     const { user } = useAuth();
@@ -58,25 +59,13 @@ export default function ProjectsPage() {
             {!loading && !error && projects.length > 0 && (
                 <ul className="card-list">
                     {projects.map(project => (
-                        <li className="card" key={project.id}>
-                            <span className="tag">{project.categorie}</span>
-                            <h2><Link to={`/projects/${project.id}`}>{project.titel}</Link></h2>
-                            <p>{project.beschrijving}</p>
-                            <div className="card-actions">
-                                <Link to={`/projects/${project.id}`}>Bekijken</Link>
-                                {canEdit && <Link to={`/projects/${project.id}/edit`}>Wijzigen</Link>}
-                                {canEdit && (
-                                    <button
-                                        className="button-danger"
-                                        type="button"
-                                        onClick={() => handleDelete(project)}
-                                        disabled={deletingId === project.id}
-                                    >
-                                        {deletingId === project.id ? "Verwijderen..." : "Verwijderen"}
-                                    </button>
-                                )}
-                            </div>
-                        </li>
+                        <ProjectCard
+                            key={project.id}
+                            project={project}
+                            canEdit={canEdit}
+                            deletingId={deletingId}
+                            onDelete={handleDelete}
+                        />
                     ))}
                 </ul>
             )}

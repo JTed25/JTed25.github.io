@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 import { createProject, getProject, updateProject } from "../../api/projectsAPI";
+import ProjectForm from "../../components/ProjectForm";
 
 const emptyProject = {
     titel: "",
@@ -110,54 +111,14 @@ export default function ProjectFormPage() {
             <p className="subtitle">Projecten</p>
             <h1>{isEditing ? "Project wijzigen" : "Project aanmaken"}</h1>
             <p className="muted">Vul de gegevens van het project in.</p>
-            <form className="form" onSubmit={handleSubmit}>
-                <div className="field">
-                    <label htmlFor="project-title">Titel</label>
-                    <input
-                        id="project-title"
-                        name="titel"
-                        value={project.titel}
-                        onChange={updateField}
-                        required
-                    />
-                </div>
-                <div className="field">
-                    <label htmlFor="project-description">Beschrijving</label>
-                    <textarea
-                        id="project-description"
-                        name="beschrijving"
-                        value={project.beschrijving}
-                        onChange={updateField}
-                        rows={6}
-                        required
-                    />
-                </div>
-                <div className="field">
-                    <label htmlFor="project-category">Categorie</label>
-                    <input
-                        id="project-category"
-                        name="categorie"
-                        value={project.categorie}
-                        onChange={updateField}
-                        required
-                    />
-                </div>
-                <div className="field">
-                    <label htmlFor="project-github">GitHub-URL</label>
-                    <input
-                        id="project-github"
-                        name="gitHubUrl"
-                        type="url"
-                        value={project.gitHubUrl}
-                        onChange={updateField}
-                        required
-                    />
-                </div>
-                {error && <p className="error-message" role="alert">{error}</p>}
-                <button className="button button-primary" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Opslaan..." : isEditing ? "Wijzigingen opslaan" : "Project aanmaken"}
-                </button>
-            </form>
+            <ProjectForm
+                project={project}
+                onChange={updateField}
+                onSubmit={handleSubmit}
+                isSubmitting={isSubmitting}
+                isEditing={isEditing}
+                error={error}
+            />
         </main>
     );
 }

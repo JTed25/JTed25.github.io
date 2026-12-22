@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 import { createBlogpost, getBlogpost, updateBlogpost } from "../../api/blogpostsAPI";
+import BlogpostForm from "../../components/BlogpostForm";
 
 const emptyBlogpost = {
     titel: "",
@@ -106,33 +107,14 @@ export default function BlogpostFormPage() {
             <p className="subtitle">Blogposts</p>
             <h1>{isEditing ? "Blogpost wijzigen" : "Blogpost aanmaken"}</h1>
             <p className="muted">Vul de titel en inhoud van de blogpost in.</p>
-            <form className="form" onSubmit={handleSubmit}>
-                <div className="field">
-                    <label htmlFor="blogpost-title">Titel</label>
-                    <input
-                        id="blogpost-title"
-                        name="titel"
-                        value={blogpost.titel}
-                        onChange={updateField}
-                        required
-                    />
-                </div>
-                <div className="field">
-                    <label htmlFor="blogpost-content">Inhoud</label>
-                    <textarea
-                        id="blogpost-content"
-                        name="inhoud"
-                        value={blogpost.inhoud}
-                        onChange={updateField}
-                        rows={12}
-                        required
-                    />
-                </div>
-                {error && <p className="error-message" role="alert">{error}</p>}
-                <button className="button button-primary" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Opslaan..." : isEditing ? "Wijzigingen opslaan" : "Blogpost aanmaken"}
-                </button>
-            </form>
+            <BlogpostForm
+                blogpost={blogpost}
+                onChange={updateField}
+                onSubmit={handleSubmit}
+                isSubmitting={isSubmitting}
+                isEditing={isEditing}
+                error={error}
+            />
         </main>
     );
 }

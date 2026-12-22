@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Link, NavLink, Routes, Route } from 'react-router-dom';
+import { Link, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import WhoAmIPage from './pages/WhoAmIPage';
 import ProjectsPage from './pages/Projects/ProjectsPage';
@@ -10,57 +9,9 @@ import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
 import ProjectFormPage from './pages/Projects/ProjectFormPage';
 import BlogpostFormPage from './pages/Blogposts/BlogpostFormPage';
-import { useAuth } from './AuthContext';
+import AppHeader from './components/AppHeader';
 
 const currentYear = new Date().getFullYear();
-
-function AppHeader() {
-  const { user, loading, error, signOut } = useAuth();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-
-  async function handleLogout() {
-    setIsLoggingOut(true);
-    await signOut();
-    setIsLoggingOut(false);
-  }
-
-  return (
-    <header className="site-header">
-      <nav className="site-nav" aria-label="Hoofdnavigatie">
-        <Link className="brand" to="/">Juan&apos;s portfolio</Link>
-        <div className="nav-links">
-          <NavLink to="/whoami" className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}>
-            Wie ben ik
-          </NavLink>
-          <NavLink to="/projects" className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}>
-            Projecten
-          </NavLink>
-          <NavLink to="/blogposts" className={({ isActive }) => `nav-link${isActive ? " is-active" : ""}`}>
-            Blog
-          </NavLink>
-        </div>
-        <div className="nav-actions">
-          {loading ? (
-            <span>Sessie controleren...</span>
-          ) : user ? (
-            <>
-              <span className="user-label">{user.email} ({user.roles.join(", ")})</span>
-              <button className="button" type="button" onClick={handleLogout} disabled={isLoggingOut}>
-                {isLoggingOut ? "Uitloggen..." : "Uitloggen"}
-              </button>
-            </>
-          ) : (
-            <>
-              <NavLink className="nav-link" to="/login">Inloggen</NavLink>
-              <NavLink className="button button-primary" to="/register">Registreren</NavLink>
-            </>
-          )}
-        </div>
-      </nav>
-      {error && <p className="page-error" role="alert">{error}</p>}
-    </header>
-  );
-}
 
 export default function App() {
   return (

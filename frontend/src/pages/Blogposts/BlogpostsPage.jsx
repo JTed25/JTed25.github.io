@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { deleteBlogpost, getBlogposts } from "../../api/blogpostsAPI";
 import { useAuth } from "../../AuthContext";
+import BlogpostCard from "../../components/BlogpostCard";
 
 export default function BlogpostsPage() {
     const { user } = useAuth();
@@ -55,31 +56,13 @@ export default function BlogpostsPage() {
             {!loading && !error && blogposts.length > 0 && (
                 <ul className="card-list">
                     {blogposts.map(blogpost => (
-                        <li className="card" key={blogpost.id}>
-                            <time className="tag" dateTime={blogpost.publicatiedatum}>
-                                {new Date(blogpost.publicatiedatum).toLocaleDateString("nl-NL")}
-                            </time>
-                            <h2><Link to={`/blogposts/${blogpost.id}`}>{blogpost.titel}</Link></h2>
-                            <p>
-                                {blogpost.inhoud.length > 150
-                                    ? `${blogpost.inhoud.slice(0, 150)}…`
-                                    : blogpost.inhoud}
-                            </p>
-                            <div className="card-actions">
-                                <Link to={`/blogposts/${blogpost.id}`}>Lezen</Link>
-                                {canEdit && <Link to={`/blogposts/${blogpost.id}/edit`}>Wijzigen</Link>}
-                                {canEdit && (
-                                    <button
-                                        className="button-danger"
-                                        type="button"
-                                        onClick={() => handleDelete(blogpost)}
-                                        disabled={deletingId === blogpost.id}
-                                    >
-                                        {deletingId === blogpost.id ? "Verwijderen..." : "Verwijderen"}
-                                    </button>
-                                )}
-                            </div>
-                        </li>
+                        <BlogpostCard
+                        key={blogpost.id}
+                        blogpost={blogpost}
+                        canEdit={canEdit}
+                        deletingId={deletingId}
+                        onDelete={handleDelete}
+                        />
                     ))}
                 </ul>
             )}
